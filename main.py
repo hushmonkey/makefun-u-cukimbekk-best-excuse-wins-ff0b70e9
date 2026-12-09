@@ -9,6 +9,7 @@ def main() -> None:
     target = os.environ.get("ENTRY_OUT", "/output/entry.txt")
     out = Path(target)
     out.parent.mkdir(parents=True, exist_ok=True)
+    # ponytail: no trailing newline on purpose; the gate counts the raw file text, and 1-140 needs no extra byte
     out.write_text(LINE, encoding="utf-8")
 
 if __name__ == "__main__":
